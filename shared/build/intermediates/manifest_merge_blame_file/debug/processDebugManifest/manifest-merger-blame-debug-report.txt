@@ -1,0 +1,14 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.aaralink.shared" >
+4
+5    <uses-sdk android:minSdkVersion="24" />
+6
+7    <application
+7-->D:\ANKITA\FProject\Aaralink\aralink\shared\src\androidMain\AndroidManifest.xml:3:5-74
+8        android:allowBackup="true"
+8-->D:\ANKITA\FProject\Aaralink\aralink\shared\src\androidMain\AndroidManifest.xml:3:18-44
+9        android:supportsRtl="true" />
+9-->D:\ANKITA\FProject\Aaralink\aralink\shared\src\androidMain\AndroidManifest.xml:3:45-71
+10
+11</manifest>

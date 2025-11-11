@@ -1,0 +1,22 @@
+-- Merging decision tree log ---
+manifest
+ADDED from D:\ANKITA\FProject\Aaralink\aralink\shared\src\androidMain\AndroidManifest.xml:2:1-4:12
+INJECTED from D:\ANKITA\FProject\Aaralink\aralink\shared\src\androidMain\AndroidManifest.xml:2:1-4:12
+	package
+		INJECTED from D:\ANKITA\FProject\Aaralink\aralink\shared\src\androidMain\AndroidManifest.xml
+	xmlns:android
+		ADDED from D:\ANKITA\FProject\Aaralink\aralink\shared\src\androidMain\AndroidManifest.xml:2:11-69
+application
+ADDED from D:\ANKITA\FProject\Aaralink\aralink\shared\src\androidMain\AndroidManifest.xml:3:5-74
+	android:supportsRtl
+		ADDED from D:\ANKITA\FProject\Aaralink\aralink\shared\src\androidMain\AndroidManifest.xml:3:45-71
+	android:allowBackup
+		ADDED from D:\ANKITA\FProject\Aaralink\aralink\shared\src\androidMain\AndroidManifest.xml:3:18-44
+uses-sdk
+INJECTED from D:\ANKITA\FProject\Aaralink\aralink\shared\src\androidMain\AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from D:\ANKITA\FProject\Aaralink\aralink\shared\src\androidMain\AndroidManifest.xml
+INJECTED from D:\ANKITA\FProject\Aaralink\aralink\shared\src\androidMain\AndroidManifest.xml
+	android:targetSdkVersion
+		INJECTED from D:\ANKITA\FProject\Aaralink\aralink\shared\src\androidMain\AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from D:\ANKITA\FProject\Aaralink\aralink\shared\src\androidMain\AndroidManifest.xml

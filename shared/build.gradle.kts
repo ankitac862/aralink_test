@@ -3,7 +3,10 @@ plugins {
     id("com.android.library")
 }
 
-kotlin {
+kotlin {    // vvv THIS IS THE FIX vvv
+    jvmToolchain(17)
+    // ^^^ THIS IS THE FIX ^^^
+
     androidTarget()
 
     listOf(
