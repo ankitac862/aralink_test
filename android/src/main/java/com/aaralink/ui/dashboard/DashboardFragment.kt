@@ -11,11 +11,13 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.aaralink.R
 import com.aaralink.databinding.FragmentDashboardBinding
 import com.aaralink.databinding.ViewDashboardMetricBinding
 import com.aaralink.shared.dashboard.DashboardData
 import com.aaralink.shared.dashboard.DashboardMetrics
 import com.aaralink.shared.dashboard.DashboardUiState
+import com.aaralink.ui.common.SpacingItemDecoration
 import com.google.android.material.snackbar.Snackbar
 import java.text.NumberFormat
 import java.util.Locale
@@ -47,22 +49,46 @@ class DashboardFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        setupToolbar()
         setupRecyclerViews()
         observeState()
     }
 
+    private fun setupToolbar() {
+        binding.dashboardToolbar.setOnMenuItemClickListener { item ->
+            if (item.itemId == R.id.action_profile) {
+                Snackbar.make(binding.root, getString(R.string.profile_placeholder), Snackbar.LENGTH_SHORT).show()
+                true
+            } else {
+                false
+            }
+        }
+    }
+
     private fun setupRecyclerViews() {
+        val spacing = resources.getDimensionPixelSize(R.dimen.spacing_md)
+        val smallSpacing = resources.getDimensionPixelSize(R.dimen.spacing_sm)
+
         binding.quickActionsRecycler.apply {
             layoutManager = LinearLayoutManager(requireContext(), RecyclerView.HORIZONTAL, false)
             adapter = quickActionAdapter
+            if (itemDecorationCount == 0) {
+                addItemDecoration(SpacingItemDecoration(spacing, RecyclerView.HORIZONTAL, includeEdge = true))
+            }
         }
         binding.notificationsRecycler.apply {
             layoutManager = LinearLayoutManager(requireContext())
             adapter = notificationAdapter
+            if (itemDecorationCount == 0) {
+                addItemDecoration(SpacingItemDecoration(smallSpacing))
+            }
         }
         binding.recentRecycler.apply {
             layoutManager = LinearLayoutManager(requireContext())
             adapter = recentAdapter
+            if (itemDecorationCount == 0) {
+                addItemDecoration(SpacingItemDecoration(smallSpacing))
+            }
         }
     }
 
@@ -115,6 +141,7 @@ class DashboardFragment : Fragment() {
 
     private fun showLoading(isLoading: Boolean) {
         binding.dashboardProgress.isVisible = isLoading
+        binding.dashboardContent.isVisible = !isLoading
     }
 
     private fun formatCurrency(value: Double): String = currencyFormatter.format(value)

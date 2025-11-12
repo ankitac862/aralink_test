@@ -2,10 +2,11 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="0dp"
     android:layout_height="wrap_content"
-    android:layout_margin="8dp"
+    android:layout_margin="@dimen/spacing_sm"
     android:layout_columnWeight="1"
     android:layout_rowWeight="1"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:padding="@dimen/spacing_sm">
 
     <TextView
         android:id="@+id/metricTitle"
@@ -18,7 +19,7 @@
         android:id="@+id/metricValue"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="@dimen/spacing_xs"
         android:textColor="@color/aaralink_text_primary"
         android:textSize="18sp"
         android:textStyle="bold" />

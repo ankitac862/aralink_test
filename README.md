@@ -34,13 +34,19 @@ This separation keeps business logic portable for Kotlin Multiplatform adoption 
 
 ## Getting Started
 
-1. Open the project in Android Studio Koala (or newer) with the Kotlin Multiplatform plugin.
-2. Sync Gradle files. The project targets **Android SDK 34**, **minSdk 26**, and Kotlin **1.9.24**.
-3. Run the `android` module on an emulator or device. The shared module already compiles for Android and iOS targets; the SwiftUI client in `ios/` demonstrates how to embed the shared services.
+### Running in Android Studio
+
+1. Install Android Studio **Koala** (or newer) with the Kotlin Multiplatform Mobile plugin enabled.
+2. From the welcome screen choose **Open**, then select this project directory.
+3. When Android Studio prompts for a Gradle distribution, pick **Use Android Studio's Gradle JDK and distribution** so the IDE provisions Gradle 8.x automatically during the first sync.
+4. After the Gradle sync finishes, select the `android` run configuration and press **Run**. The emulator/device build targets **compileSdk 34** with **minSdk 26**.
+5. The Android app launches into the redesigned authentication flow; signing in (or registering) with any email routes you to the dashboard populated with high-fidelity mock content.
+
+> ℹ️  The Kotlin Multiplatform `shared/` module compiles for Android and iOS. Sample SwiftUI screens under `ios/` demonstrate how to consume the shared Koin graph from Xcode.
 
 ## Next Steps
 
-- Introduce persistent data sources (Room/SQLDelight, REST/gRPC clients) by implementing `AaralinkRepository` in the shared module.
-- Wire authentication flows (username/password and OTP) in the app module using the shared use cases.
-- Integrate media upload pipelines for maintenance attachments.
-- Extend accounting to export Ontario-aligned tax summaries and integrate receipt scanning services.
+- Swap the mock repositories for live data sources (REST/gRPC, Room, or SQLDelight) by implementing the interfaces in the shared module.
+- Connect the OTP and registration flows to backend endpoints when they become available.
+- Layer in tenant- and property-specific features for the quick actions to navigate to dedicated screens.
+- Extend the design system with adaptive typography and dark-mode palettes shared across Android and iOS shells.

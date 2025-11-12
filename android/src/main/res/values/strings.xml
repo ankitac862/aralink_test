@@ -13,6 +13,9 @@
     <string name="dashboard_title">Dashboard</string>
     <string name="greeting_placeholder">Hello, Guest</string>
     <string name="profile_placeholder">Profile information unavailable</string>
+    <string name="rent_due_placeholder">$0.00 Due</string>
+    <string name="dashboard_submit_maintenance">Submit Maintenance</string>
+    <string name="dashboard_metrics_title">Portfolio Snapshot</string>
     <string name="quick_actions">Quick Actions</string>
     <string name="notifications">Notifications</string>
     <string name="recent_activity">Recent Activity</string>
@@ -24,6 +27,7 @@
     <string name="registration_email_hint">Email Address</string>
     <string name="registration_password_hint">Password</string>
     <string name="registration_phone_hint">Phone Number (optional)</string>
+    <string name="registration_role_prompt">Select your role</string>
     <string name="error_invalid_credentials">Invalid credentials</string>
     <string name="error_generic">Something went wrong</string>
     <string name="action_retry">Retry</string>
