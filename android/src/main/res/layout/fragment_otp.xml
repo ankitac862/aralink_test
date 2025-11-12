@@ -96,7 +96,8 @@
 
             <ProgressBar
                 android:id="@+id/otpProgress"
-                style="@style/Widget.MaterialComponents.ProgressIndicator.Circular.Indeterminate"
+                style="@style/Widget.Material3.CircularProgressIndicator
+"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_md"

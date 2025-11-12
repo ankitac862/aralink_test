@@ -4,6 +4,7 @@ plugins {
 }
 
 kotlin {
+    jvmToolchain(17)
     androidTarget()
 
     listOf(
@@ -47,6 +48,8 @@ kotlin {
         }
     }
 }
+
+
 
 android {
     namespace = "com.aaralink.common"
