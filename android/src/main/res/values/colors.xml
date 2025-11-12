@@ -1,0 +1,11 @@
+<resources>
+    <color name="aaralink_blue">#3B82F6</color>
+    <color name="aaralink_blue_dark">#1E3A8A</color>
+    <color name="aaralink_indigo">#6366F1</color>
+    <color name="aaralink_background_light">#F6F9FF</color>
+    <color name="aaralink_surface">#FFFFFF</color>
+    <color name="aaralink_text_primary">#0F172A</color>
+    <color name="aaralink_text_secondary">#64748B</color>
+    <color name="aaralink_positive">#22C55E</color>
+    <color name="aaralink_negative">#EF4444</color>
+</resources>
