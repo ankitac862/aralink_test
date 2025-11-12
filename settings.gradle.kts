@@ -15,5 +15,6 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "Aaralink"
-include(":app")
+include(":android")
 include(":shared")
+include(":common")

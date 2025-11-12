@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">Aaralink</string>
+    <string name="login_title">Welcome Back</string>
+    <string name="login_subtitle">Log in to manage your properties</string>
+    <string name="email_hint">Email/Username</string>
+    <string name="password_hint">Password</string>
+    <string name="login_button">Login</string>
+    <string name="login_with_otp">Log In with OTP</string>
+    <string name="register_prompt">Don&apos;t have an account? Sign Up</string>
+    <string name="otp_title">OTP Verification</string>
+    <string name="otp_instruction">Enter the 6-digit code sent to your email</string>
+    <string name="verify_otp">Verify OTP</string>
+    <string name="dashboard_title">Dashboard</string>
+    <string name="greeting_placeholder">Hello, Guest</string>
+    <string name="profile_placeholder">Profile information unavailable</string>
+    <string name="quick_actions">Quick Actions</string>
+    <string name="notifications">Notifications</string>
+    <string name="recent_activity">Recent Activity</string>
+    <string name="registration_title">Create Your Account</string>
+    <string name="registration_submit">Sign Up</string>
+    <string name="registration_role_landlord">Landlord</string>
+    <string name="registration_role_tenant">Tenant</string>
+    <string name="registration_name_hint">Full Name</string>
+    <string name="registration_email_hint">Email Address</string>
+    <string name="registration_password_hint">Password</string>
+    <string name="registration_phone_hint">Phone Number (optional)</string>
+    <string name="error_invalid_credentials">Invalid credentials</string>
+    <string name="error_generic">Something went wrong</string>
+    <string name="action_retry">Retry</string>
+</resources>
