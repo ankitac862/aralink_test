@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/dashboardFragment">
+
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="com.aaralink.ui.dashboard.DashboardFragment"
+        android:label="@string/nav_dashboard" />
+    <fragment
+        android:id="@+id/propertiesFragment"
+        android:name="com.aaralink.ui.properties.PropertiesFragment"
+        android:label="@string/nav_properties" />
+    <fragment
+        android:id="@+id/tenantsFragment"
+        android:name="com.aaralink.ui.tenants.TenantsFragment"
+        android:label="@string/nav_tenants" />
+    <fragment
+        android:id="@+id/maintenanceFragment"
+        android:name="com.aaralink.ui.maintenance.MaintenanceFragment"
+        android:label="@string/nav_maintenance" />
+    <fragment
+        android:id="@+id/applicantsFragment"
+        android:name="com.aaralink.ui.applicants.ApplicantsFragment"
+        android:label="@string/nav_applicants" />
+    <fragment
+        android:id="@+id/accountingFragment"
+        android:name="com.aaralink.ui.accounting.AccountingFragment"
+        android:label="@string/nav_accounting" />
+</navigation>

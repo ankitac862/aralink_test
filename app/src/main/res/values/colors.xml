@@ -1,0 +1,9 @@
+<resources>
+    <color name="seed">#00629B</color>
+    <color name="my_primary_color">#00629B</color>
+    <color name="my_primary_variant_color">#004A75</color>
+    <color name="my_secondary_color">#00A0A0</color>
+    <color name="my_secondary_variant_color">#007C7C</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+</resources>
