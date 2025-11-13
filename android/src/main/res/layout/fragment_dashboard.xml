@@ -150,8 +150,8 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/spacing_md"
-                        android:columnCount="2"
-                        android:rowCount="3">
+                        app:columnCount="2"
+                        app:rowCount="3">
 
                         <include layout="@layout/view_dashboard_metric" />
                         <include layout="@layout/view_dashboard_metric" />
@@ -268,7 +268,7 @@
 
     <ProgressBar
         android:id="@+id/dashboardProgress"
-        style="@style/Widget.MaterialComponents.ProgressIndicator.Circular.Indeterminate"
+        style="@style/Widget.Material3.CircularProgressIndicator"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
