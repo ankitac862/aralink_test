@@ -31,11 +31,6 @@ class AuthViewModel(private val userAuth: UserAuth) : ViewModel() {
     private val _storedCredentials = MutableStateFlow<StoredCredentials?>(null)
     val storedCredentials: StateFlow<StoredCredentials?> = _storedCredentials.asStateFlow()
 
-    val roles: List<UserRole> = UserRole.entries.toList()
-
-    private val _selectedRole = MutableStateFlow(UserRole.TENANT)
-    val selectedRole: StateFlow<UserRole> = _selectedRole.asStateFlow()
-
     init {
         viewModelScope.launch {
             _storedCredentials.value = userAuth.getStoredCredentials()
