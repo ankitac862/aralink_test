@@ -6,7 +6,7 @@
     <string name="password_hint">Password</string>
     <string name="login_button">Login</string>
     <string name="login_with_otp">Log In with OTP</string>
-    <string name="register_prompt">Don&apos;t have an account? Sign Up</string>
+    <string name="register_prompt">Do not have an account? Sign Up</string>
     <string name="otp_title">OTP Verification</string>
     <string name="otp_instruction">Enter the 6-digit code sent to your email</string>
     <string name="verify_otp">Verify OTP</string>

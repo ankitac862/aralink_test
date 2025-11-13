@@ -4,7 +4,16 @@ plugins {
 }
 
 kotlin {
-    androidTarget()
+    // ✅ Force Kotlin to use JDK 17 (fixes JVM-target mismatch)
+    jvmToolchain(17)
+
+    androidTarget {
+        compilations.all {
+            kotlinOptions {
+                jvmTarget = "17"
+            }
+        }
+    }
 
     listOf(
         iosX64(),
@@ -15,6 +24,7 @@ kotlin {
     sourceSets {
         val commonMain by getting {
             dependencies {
+                // ✅ Place Koin here — accessible to common code
                 implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.1")
                 implementation("io.insert-koin:koin-core:3.5.6")
                 implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.5.0")
@@ -27,7 +37,13 @@ kotlin {
             }
         }
 
-        val androidMain by getting
+        val androidMain by getting {
+            dependencies {
+                // Optional Android-only Koin integration
+                implementation("io.insert-koin:koin-android:3.5.6")
+                implementation("androidx.security:security-crypto:1.1.0-alpha06")
+            }
+        }
         val androidUnitTest by getting
 
         val iosX64Main by getting
@@ -58,5 +74,10 @@ android {
 
     defaultConfig {
         minSdk = 26
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
 }
