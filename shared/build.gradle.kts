@@ -16,6 +16,9 @@ kotlin {
         val commonMain by getting {
             dependencies {
                 implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.1")
+                implementation("io.insert-koin:koin-core:3.5.6")
+                implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.5.0")
+                implementation(project(":common"))
             }
         }
         val commonTest by getting {
@@ -54,6 +57,6 @@ android {
     compileSdk = 34
 
     defaultConfig {
-        minSdk = 24
+        minSdk = 26
     }
 }

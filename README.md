@@ -1,6 +1,6 @@
 # Aaralink Rental Management
 
-A Kotlin Multiplatform-ready codebase for the Aaralink rental management experience. The Android app is implemented with XML layouts/View-based UI and consumes a shared Clean Architecture core that can also back a future iOS client.
+A Kotlin Multiplatform-ready codebase for the Aaralink rental management experience. The shared Kotlin module exposes business logic, authentication flows, and dashboard data that power both the Android and iOS shells.
 
 ## Feature Highlights
 
@@ -16,30 +16,37 @@ A Kotlin Multiplatform-ready codebase for the Aaralink rental management experie
 ### Modules
 
 ```text
-shared/                  # Kotlin Multiplatform (KMP) core with domain, repository contract, and use cases
-└── src/commonMain/...    # Pure Kotlin business logic shared across platforms
-app/                     # Android app written with XML layouts and the Android View system
-└── src/main/java/...     # Presentation (MVVM ViewModel) and Fragment-based UI consuming the shared core
+shared/                  # Kotlin Multiplatform (KMP) business logic, repositories, and DI definition (Koin)
+common/                  # Shared UI abstractions (e.g., coroutine-enabled view model base class)
+android/                 # Android UI module with navigation, fragments, and RecyclerView dashboards
+ios/                     # SwiftUI screens that consume the shared KMP layer
 ```
 
 ### Layers
 
-- **Domain & Use Cases (shared module)** – Framework-agnostic models, repository contract, and business actions exposed via suspend functions and flows.
-- **Data (shared module)** – An in-memory repository implementing the contract. Swap with real persistence or network data sources without touching UI.
-- **Presentation (app module)** – Android `ViewModel` orchestrating use cases and exposing state flows for the View layer.
-- **UI (app module)** – XML layouts, RecyclerViews, and the Navigation component backed by Material 3 theming.
+- **Domain & Use Cases (shared module)** – Platform-agnostic models, repositories, and coroutine-based flows for authentication, dashboard metrics, and session management.
+- **Infrastructure (shared module)** – Mock repositories plus secure credential storage contracts with Android/iOS implementations.
+- **Presentation (common/shared)** – KMP `DashboardViewModel` and `UserAuth` classes exposed via Koin for Android/iOS.
+- **Android UI (android module)** – Fragment/navigation graph stack with Material components, RecyclerViews, and Koin-powered `ViewModel`s.
+- **iOS UI (ios directory)** – SwiftUI views that resolve shared services through the same Koin graph, providing parity with Android flows.
 
 This separation keeps business logic portable for Kotlin Multiplatform adoption while retaining familiar MVVM ergonomics for Android.
 
 ## Getting Started
 
-1. Open the project in Android Studio Koala (or newer) with the Kotlin Multiplatform plugin.
-2. Sync Gradle files. The project targets **Android SDK 34**, **minSdk 24**, and Kotlin **1.9.24**.
-3. Run `app` on an emulator or device. The shared module already compiles for Android and iOS targets; hook it into an iOS UI when ready.
+### Running in Android Studio
+
+1. Install Android Studio **Koala** (or newer) with the Kotlin Multiplatform Mobile plugin enabled.
+2. From the welcome screen choose **Open**, then select this project directory.
+3. When Android Studio prompts for a Gradle distribution, pick **Use Android Studio's Gradle JDK and distribution** so the IDE provisions Gradle 8.x automatically during the first sync.
+4. After the Gradle sync finishes, select the `android` run configuration and press **Run**. The emulator/device build targets **compileSdk 34** with **minSdk 26**.
+5. The Android app launches into the redesigned authentication flow; signing in (or registering) with any email routes you to the dashboard populated with high-fidelity mock content.
+
+> ℹ️  The Kotlin Multiplatform `shared/` module compiles for Android and iOS. Sample SwiftUI screens under `ios/` demonstrate how to consume the shared Koin graph from Xcode.
 
 ## Next Steps
 
-- Introduce persistent data sources (Room/SQLDelight, REST/gRPC clients) by implementing `AaralinkRepository` in the shared module.
-- Wire authentication flows (username/password and OTP) in the app module using the shared use cases.
-- Integrate media upload pipelines for maintenance attachments.
-- Extend accounting to export Ontario-aligned tax summaries and integrate receipt scanning services.
+- Swap the mock repositories for live data sources (REST/gRPC, Room, or SQLDelight) by implementing the interfaces in the shared module.
+- Connect the OTP and registration flows to backend endpoints when they become available.
+- Layer in tenant- and property-specific features for the quick actions to navigate to dedicated screens.
+- Extend the design system with adaptive typography and dark-mode palettes shared across Android and iOS shells.
