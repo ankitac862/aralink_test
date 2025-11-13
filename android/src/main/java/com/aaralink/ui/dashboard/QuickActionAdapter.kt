@@ -6,6 +6,13 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.aaralink.databinding.ItemQuickActionBinding
+import com.aaralink.shared.dashboard.DashboardIconKey
+import com.aaralink.shared.dashboard.DashboardQuickAction
+
+class QuickActionAdapter(
+    private val iconResolver: (DashboardIconKey) -> Int,
+    private val onActionClicked: (DashboardQuickAction) -> Unit,
+) :
 import com.aaralink.shared.dashboard.DashboardQuickAction
 
 class QuickActionAdapter(private val onActionClicked: (DashboardQuickAction) -> Unit) :
@@ -25,6 +32,7 @@ class QuickActionAdapter(private val onActionClicked: (DashboardQuickAction) -> 
 
         fun bind(action: DashboardQuickAction) {
             binding.actionLabel.text = action.label
+            binding.actionIcon.setImageResource(iconResolver(action.icon))
             binding.root.setOnClickListener { onActionClicked(action) }
         }
     }

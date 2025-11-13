@@ -1,44 +1,80 @@
 package com.aaralink.shared.dashboard
 
-data class DashboardMetrics(
-    val totalProperties: Int,
-    val activeLeases: Int,
-    val occupancy: Int,
-    val rentCollected: Double,
-    val rentPending: Double,
-    val rentOverdue: Double
+enum class DashboardTone {
+    PRIMARY,
+    SUCCESS,
+    WARNING,
+    DANGER,
+    MUTED,
+}
+
+enum class DashboardIconKey {
+    DOCUMENT,
+    SUPPORT,
+    FOLDER,
+    RULES,
+    PROPERTY,
+    GROUP,
+    MAINTENANCE,
+    ACCOUNTING,
+    APPLICANTS,
+    LEASES,
+    POOL,
+    BUG,
+    PAYMENT,
+    EXPENSE,
+}
+
+data class DashboardSummaryMetric(
+    val id: String,
+    val label: String,
+    val value: String,
+)
+
+data class DashboardRentDistribution(
+    val collected: Double,
+    val pending: Double,
+    val overdue: Double,
 )
 
 data class DashboardNotification(
     val id: String,
     val title: String,
     val message: String,
-    val date: String
+    val date: String,
+    val icon: DashboardIconKey,
+    val tone: DashboardTone = DashboardTone.PRIMARY,
+    val amount: String? = null,
 )
 
 data class DashboardQuickAction(
     val id: String,
     val label: String,
-    val destination: String
+    val destination: String,
+    val icon: DashboardIconKey,
 )
 
 data class DashboardData(
     val greeting: String,
     val heroSubtitle: String?,
     val propertyAddress: String,
-    val rentDue: String,
+    val propertySecondary: String?,
+    val rentStatus: String,
+    val rentDetail: String?,
+    val rentTone: DashboardTone,
+    val rentCollectionTitle: String,
     val maintenanceActionLabel: String,
     val payNowLabel: String?,
     val showPayNow: Boolean,
-    val metrics: DashboardMetrics?,
-    val metricsTitle: String,
     val quickActionsTitle: String,
     val notificationsTitle: String,
     val recentTitle: String,
     val quickActions: List<DashboardQuickAction>,
     val notifications: List<DashboardNotification>,
     val recentActivities: List<DashboardNotification>,
-    val showRecent: Boolean
+    val showRecent: Boolean,
+    val summaryMetrics: List<DashboardSummaryMetric>,
+    val rentDistribution: DashboardRentDistribution?,
 )
 
 sealed class DashboardUiState {

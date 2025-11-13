@@ -1,23 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    android:layout_marginEnd="@dimen/spacing_sm"
-    app:cardCornerRadius="@dimen/corner_md"
-    app:cardUseCompatPadding="false"
-    app:cardBackgroundColor="@color/aaralink_surface"
-    app:cardElevation="0dp">
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="8dp">
+
+    <FrameLayout
+        android:id="@+id/iconBackground"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:background="@drawable/quick_action_circle"
+        android:foregroundGravity="center">
+
+        <ImageView
+            android:id="@+id/actionIcon"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_gravity="center"
+            android:contentDescription="@null" />
+    </FrameLayout>
 
     <TextView
         android:id="@+id/actionLabel"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:paddingStart="@dimen/spacing_md"
-        android:paddingTop="@dimen/spacing_sm"
-        android:paddingEnd="@dimen/spacing_md"
-        android:paddingBottom="@dimen/spacing_sm"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:maxLines="2"
         android:textColor="@color/aaralink_text_primary"
-        android:textSize="14sp"
+        android:textSize="12sp"
         android:textStyle="bold" />
-</com.google.android.material.card.MaterialCardView>
+</LinearLayout>

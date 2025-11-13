@@ -8,4 +8,7 @@
     <color name="aaralink_text_secondary">#64748B</color>
     <color name="aaralink_positive">#22C55E</color>
     <color name="aaralink_negative">#EF4444</color>
+    <color name="aaralink_success">#4CAF50</color>
+    <color name="aaralink_warning">#F5A623</color>
+    <color name="aaralink_danger">#D0021B</color>
 </resources>
