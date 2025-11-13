@@ -46,5 +46,10 @@
     <fragment
         android:id="@+id/dashboardFragment"
         android:name="com.aaralink.ui.dashboard.DashboardFragment"
-        android:label="@string/dashboard_title" />
+        android:label="@string/dashboard_title">
+        <argument
+            android:name="userRole"
+            app:argType="string"
+            android:defaultValue="TENANT" />
+    </fragment>
 </navigation>

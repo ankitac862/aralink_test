@@ -17,6 +17,8 @@ import com.aaralink.databinding.ViewDashboardMetricBinding
 import com.aaralink.shared.dashboard.DashboardData
 import com.aaralink.shared.dashboard.DashboardMetrics
 import com.aaralink.shared.dashboard.DashboardUiState
+import com.aaralink.shared.models.UserRole
+import com.aaralink.ui.auth.ARG_USER_ROLE
 import com.aaralink.ui.common.SpacingItemDecoration
 import com.google.android.material.snackbar.Snackbar
 import java.text.NumberFormat
@@ -30,6 +32,11 @@ class DashboardFragment : Fragment() {
     private var _binding: FragmentDashboardBinding? = null
     private val binding get() = _binding!!
     private val viewModel: DashboardAndroidViewModel by viewModel()
+
+    private val userRole: UserRole by lazy {
+        val roleName = arguments?.getString(ARG_USER_ROLE) ?: UserRole.TENANT.name
+        runCatching { UserRole.valueOf(roleName) }.getOrElse { UserRole.TENANT }
+    }
 
     private val quickActionAdapter = QuickActionAdapter { action ->
         Snackbar.make(binding.root, "${action.label} tapped", Snackbar.LENGTH_SHORT).show()
@@ -51,6 +58,8 @@ class DashboardFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         setupToolbar()
         setupRecyclerViews()
+        setupHeroActions()
+        viewModel.load(userRole)
         observeState()
     }
 
@@ -62,6 +71,15 @@ class DashboardFragment : Fragment() {
             } else {
                 false
             }
+        }
+    }
+
+    private fun setupHeroActions() {
+        binding.maintenanceButton.setOnClickListener {
+            Snackbar.make(binding.root, binding.maintenanceButton.text, Snackbar.LENGTH_SHORT).show()
+        }
+        binding.payNowButton.setOnClickListener {
+            Snackbar.make(binding.root, binding.payNowButton.text, Snackbar.LENGTH_SHORT).show()
         }
     }
 
@@ -114,16 +132,36 @@ class DashboardFragment : Fragment() {
 
     private fun bindDashboard(data: DashboardData) {
         binding.greetingText.text = data.greeting
+        binding.heroSubtitle.isVisible = !data.heroSubtitle.isNullOrBlank()
+        binding.heroSubtitle.text = data.heroSubtitle.orEmpty()
         binding.propertyAddress.text = data.propertyAddress
         binding.rentDue.text = data.rentDue
         binding.maintenanceButton.text = data.maintenanceActionLabel
+        binding.payNowButton.isVisible = data.showPayNow
+        binding.payNowButton.text = data.payNowLabel ?: getString(R.string.pay_now_placeholder)
+        binding.metricsCard.isVisible = data.metrics != null
+        binding.metricsTitle.text = data.metricsTitle
         quickActionAdapter.submitList(data.quickActions)
+        binding.actionsCard.isVisible = data.quickActions.isNotEmpty()
+        binding.quickActionsTitle.text = data.quickActionsTitle
         notificationAdapter.submitList(data.notifications)
+        binding.notificationsCard.isVisible = data.notifications.isNotEmpty()
+        binding.notificationsTitle.text = data.notificationsTitle
+        binding.recentCard.isVisible = data.showRecent && data.recentActivities.isNotEmpty()
+        binding.recentTitle.text = data.recentTitle
         recentAdapter.submitList(data.recentActivities)
         bindMetrics(data.metrics)
     }
 
-    private fun bindMetrics(metrics: DashboardMetrics) {
+    private fun bindMetrics(metrics: DashboardMetrics?) {
+        if (metrics == null) {
+            binding.metricsGrid.children.forEach { child ->
+                val metricBinding = ViewDashboardMetricBinding.bind(child)
+                metricBinding.metricTitle.text = ""
+                metricBinding.metricValue.text = ""
+            }
+            return
+        }
         val values = listOf(
             "Total Properties" to metrics.totalProperties.toString(),
             "Active Leases" to metrics.activeLeases.toString(),

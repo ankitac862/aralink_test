@@ -24,13 +24,21 @@ data class DashboardQuickAction(
 
 data class DashboardData(
     val greeting: String,
+    val heroSubtitle: String?,
     val propertyAddress: String,
     val rentDue: String,
     val maintenanceActionLabel: String,
-    val metrics: DashboardMetrics,
+    val payNowLabel: String?,
+    val showPayNow: Boolean,
+    val metrics: DashboardMetrics?,
+    val metricsTitle: String,
+    val quickActionsTitle: String,
+    val notificationsTitle: String,
+    val recentTitle: String,
     val quickActions: List<DashboardQuickAction>,
     val notifications: List<DashboardNotification>,
-    val recentActivities: List<DashboardNotification>
+    val recentActivities: List<DashboardNotification>,
+    val showRecent: Boolean
 )
 
 sealed class DashboardUiState {

@@ -3,6 +3,7 @@ import Shared
 
 struct DashboardView: View {
     @State private var data: DashboardData? = nil
+    private let userRole = UserRole.tenant
     private let repository = SharedKoinProviderKt.getKoin().get(objCClass: DashboardRepository.self) as! DashboardRepository
 
     var body: some View {
@@ -13,39 +14,65 @@ struct DashboardView: View {
                         .font(.title2)
                         .bold()
 
+                    if let subtitle = dashboard.heroSubtitle, !subtitle.isEmpty {
+                        Text(subtitle.uppercased())
+                            .font(.caption)
+                            .foregroundColor(.white)
+                            .padding(.vertical, 6)
+                            .padding(.horizontal, 12)
+                            .background(Color.blue.opacity(0.2))
+                            .cornerRadius(12)
+                    }
+
                     Text(dashboard.propertyAddress)
                         .font(.subheadline)
                         .foregroundColor(.gray)
 
-                    MetricsView(metrics: dashboard.metrics)
+                    if Bool(truncating: dashboard.showPayNow) {
+                        Button(dashboard.payNowLabel ?? "Pay Now") {}
+                            .buttonStyle(.borderedProminent)
+                    }
 
-                    Text("Quick Actions")
-                        .font(.headline)
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 12) {
-                            ForEach(dashboard.quickActions, id: \.id) { action in
-                                Text(action.label)
-                                    .padding()
-                                    .background(Color.white)
-                                    .cornerRadius(12)
-                                    .shadow(radius: 2)
+                    Button(dashboard.maintenanceActionLabel) {}
+                        .buttonStyle(.bordered)
+
+                    if let metrics = dashboard.metrics {
+                        MetricsView(title: dashboard.metricsTitle, metrics: metrics)
+                    }
+
+                    if !dashboard.quickActions.isEmpty {
+                        Text(dashboard.quickActionsTitle)
+                            .font(.headline)
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack(spacing: 12) {
+                                ForEach(dashboard.quickActions, id: \.id) { action in
+                                    Text(action.label)
+                                        .padding()
+                                        .background(Color.white)
+                                        .cornerRadius(12)
+                                        .shadow(radius: 2)
+                                }
                             }
                         }
                     }
 
-                    Text("Notifications")
-                        .font(.headline)
-                    VStack(spacing: 12) {
-                        ForEach(dashboard.notifications, id: \.id) { notification in
-                            NotificationCard(notification: notification)
+                    if !dashboard.notifications.isEmpty {
+                        Text(dashboard.notificationsTitle)
+                            .font(.headline)
+                        VStack(spacing: 12) {
+                            ForEach(dashboard.notifications, id: \.id) { notification in
+                                NotificationCard(notification: notification)
+                            }
                         }
                     }
 
-                    Text("Recent Activity")
-                        .font(.headline)
-                    VStack(spacing: 12) {
-                        ForEach(dashboard.recentActivities, id: \.id) { notification in
-                            NotificationCard(notification: notification)
+                    if Bool(truncating: dashboard.showRecent) && !dashboard.recentActivities.isEmpty {
+                        Text(dashboard.recentTitle)
+                            .font(.headline)
+                        VStack(spacing: 12) {
+                            ForEach(dashboard.recentActivities, id: \.id) { notification in
+                                NotificationCard(notification: notification)
+                            }
                         }
                     }
                 } else {
@@ -62,18 +89,19 @@ struct DashboardView: View {
     }
 
     private func loadDashboard() async {
-        if let result = try? await repository.fetchDashboard() {
+        if let result = try? await repository.fetchDashboard(role: userRole) {
             data = result
         }
     }
 }
 
 private struct MetricsView: View {
+    let title: String
     let metrics: DashboardMetrics
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Metrics")
+            Text(title)
                 .font(.headline)
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 2), spacing: 12) {
                 MetricTile(title: "Total Properties", value: "\(metrics.totalProperties)")

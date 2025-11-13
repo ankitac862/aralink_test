@@ -11,7 +11,6 @@ import org.koin.core.context.startKoin
 import org.koin.core.context.stopKoin
 import org.koin.core.module.Module
 import org.koin.dsl.module
-import org.koin.core.context.GlobalContext
 
 private val sharedModule = module {
     single<AuthRepository> { MockAuthRepository() }
@@ -27,4 +26,4 @@ fun initKoin(platformModule: Module, additionalModules: List<Module> = emptyList
     }
 }
 
-fun getKoin(): Koin = GlobalContext.get()
+fun getKoin(): Koin = org.koin.core.context.GlobalContext.get().koin

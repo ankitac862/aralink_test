@@ -45,10 +45,10 @@ class AuthViewModel(private val userAuth: UserAuth) : ViewModel() {
         }
     }
 
-    fun register(fullName: String, email: String, password: String, isLandlord: Boolean, phone: String?) {
+    fun register(fullName: String, email: String, password: String, phone: String?) {
         viewModelScope.launch {
             _uiState.value = AuthUiState.Loading
-            val request = RegistrationRequest(fullName, email, password, if (isLandlord) UserRole.LANDLORD else UserRole.TENANT, phone)
+            val request = RegistrationRequest(fullName, email, password, _selectedRole.value, phone)
             val result = userAuth.register(request)
             handleResult(result)
         }
@@ -66,9 +66,16 @@ class AuthViewModel(private val userAuth: UserAuth) : ViewModel() {
         _uiState.value = AuthUiState.Idle
     }
 
+    fun selectRole(role: UserRole) {
+        _selectedRole.value = role
+    }
+
     private fun handleResult(result: AuthResult<UserSession>) {
         _uiState.value = when (result) {
-            is AuthResult.Success -> AuthUiState.Success(result.data)
+            is AuthResult.Success -> {
+                _selectedRole.value = result.data.profile.role
+                AuthUiState.Success(result.data)
+            }
             is AuthResult.Failure -> AuthUiState.Error(
                 when (result.error) {
                     AuthError.InvalidCredentials -> "Invalid email or password."

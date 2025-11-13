@@ -59,7 +59,7 @@ class MockAuthRepository : AuthRepository {
                         fullName = email.substringBefore('@').replaceFirstChar { it.uppercaseChar() },
                         email = email,
                         phoneNumber = null,
-                        role = UserRole.LANDLORD
+                        role = UserRole.PROPERTY_MANAGER
                     )
                 )
                 users[email] = fallback

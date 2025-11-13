@@ -4,13 +4,17 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
+import androidx.navigation.NavOptions
+import androidx.navigation.navOptions
 import com.aaralink.R
 import com.aaralink.databinding.FragmentRegistrationBinding
+import com.aaralink.shared.models.UserRole
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -38,8 +42,25 @@ class RegistrationFragment : Fragment() {
         observeState()
     }
 
+    private val roleButtonMap: Map<Int, UserRole> by lazy {
+        mapOf(
+            R.id.tenantButton to UserRole.TENANT,
+            R.id.propertyManagerButton to UserRole.PROPERTY_MANAGER,
+            R.id.landlordButton to UserRole.LANDLORD,
+        )
+    }
+
     private fun setupToggle() {
-        binding.roleToggle.check(R.id.landlordButton)
+        roleButtonMap.entries.firstOrNull { it.value == viewModel.selectedRole.value }?.key?.let { id ->
+            if (binding.roleToggle.checkedButtonId != id) {
+                binding.roleToggle.check(id)
+            }
+        }
+        binding.roleToggle.addOnButtonCheckedListener { _, checkedId, isChecked ->
+            if (isChecked) {
+                roleButtonMap[checkedId]?.let(viewModel::selectRole)
+            }
+        }
     }
 
     private fun setupListeners() {
@@ -48,8 +69,7 @@ class RegistrationFragment : Fragment() {
             val email = binding.registrationEmailInput.text?.toString().orEmpty()
             val password = binding.registrationPasswordInput.text?.toString().orEmpty()
             val phone = binding.phoneInput.text?.toString().takeIf { it?.isNotBlank() == true }
-            val isLandlord = binding.roleToggle.checkedButtonId == R.id.landlordButton
-            viewModel.register(name, email, password, isLandlord, phone)
+            viewModel.register(name, email, password, phone)
         }
     }
 
@@ -62,7 +82,7 @@ class RegistrationFragment : Fragment() {
                         AuthUiState.Loading -> showLoading(true)
                         is AuthUiState.Success -> {
                             showLoading(false)
-                            findNavController().navigate(R.id.action_registration_to_dashboard)
+                            navigateToDashboard(state.session.profile.role)
                             viewModel.clearState()
                         }
                         is AuthUiState.Error -> {
@@ -74,6 +94,25 @@ class RegistrationFragment : Fragment() {
                 }
             }
         }
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.STARTED) {
+                viewModel.selectedRole.collectLatest { role ->
+                    val desiredId = roleButtonMap.entries.firstOrNull { it.value == role }?.key
+                    if (desiredId != null && binding.roleToggle.checkedButtonId != desiredId) {
+                        binding.roleToggle.check(desiredId)
+                    }
+                }
+            }
+        }
+    }
+
+    private fun navigateToDashboard(role: UserRole) {
+        val destination = R.id.dashboardFragment
+        val args = bundleOf(ARG_USER_ROLE to role.name)
+        val options: NavOptions = navOptions {
+            popUpTo(R.id.loginFragment) { inclusive = true }
+        }
+        findNavController().navigate(destination, args, options)
     }
 
     private fun showLoading(isLoading: Boolean) {
@@ -85,4 +124,5 @@ class RegistrationFragment : Fragment() {
         super.onDestroyView()
         _binding = null
     }
+
 }

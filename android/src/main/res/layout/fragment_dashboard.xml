@@ -62,6 +62,19 @@
                         android:textStyle="bold" />
 
                     <TextView
+                        android:id="@+id/heroSubtitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_xs"
+                        android:letterSpacing="0.08"
+                        android:textAllCaps="true"
+                        android:textColor="@android:color/white"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:visibility="gone"
+                        tools:text="Your Home" />
+
+                    <TextView
                         android:id="@+id/propertyAddress"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -82,9 +95,22 @@
                         android:textStyle="bold" />
 
                     <com.google.android.material.button.MaterialButton
+                        android:id="@+id/payNowButton"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_sm"
+                        android:backgroundTint="@android:color/white"
+                        android:textColor="@color/aaralink_blue"
+                        android:textStyle="bold"
+                        android:visibility="gone"
+                        app:cornerRadius="20dp"
+                        tools:text="Pay Now" />
+
+                    <com.google.android.material.button.MaterialButton
                         android:id="@+id/maintenanceButton"
                         style="@style/Widget.MaterialComponents.Button"
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/spacing_md"
                         android:backgroundTint="@android:color/white"
@@ -111,6 +137,7 @@
                     android:padding="@dimen/spacing_lg">
 
                     <TextView
+                        android:id="@+id/metricsTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/dashboard_metrics_title"
@@ -152,6 +179,7 @@
                     android:padding="@dimen/spacing_lg">
 
                     <TextView
+                        android:id="@+id/quickActionsTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/quick_actions"
@@ -185,6 +213,7 @@
                     android:padding="@dimen/spacing_lg">
 
                     <TextView
+                        android:id="@+id/notificationsTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/notifications"
@@ -217,6 +246,7 @@
                     android:padding="@dimen/spacing_lg">
 
                     <TextView
+                        android:id="@+id/recentTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/recent_activity"
@@ -238,7 +268,7 @@
 
     <ProgressBar
         android:id="@+id/dashboardProgress"
-        style="@style/Widget.Material3.CircularProgressIndicator"
+        style="@style/Widget.MaterialComponents.ProgressIndicator.Circular.Indeterminate"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"

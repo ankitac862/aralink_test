@@ -4,13 +4,16 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
+import androidx.navigation.navOptions
 import com.aaralink.R
 import com.aaralink.databinding.FragmentOtpBinding
+import com.aaralink.shared.models.UserRole
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -50,7 +53,7 @@ class OtpFragment : Fragment() {
                         AuthUiState.Loading -> showLoading(true)
                         is AuthUiState.Success -> {
                             showLoading(false)
-                            findNavController().navigate(R.id.action_otp_to_dashboard)
+                            navigateToDashboard(state.session.profile.role)
                             viewModel.clearState()
                         }
                         is AuthUiState.Error -> {
@@ -67,6 +70,14 @@ class OtpFragment : Fragment() {
     private fun showLoading(isLoading: Boolean) {
         binding.otpProgress.isVisible = isLoading
         binding.verifyOtpButton.isEnabled = !isLoading
+    }
+
+    private fun navigateToDashboard(role: UserRole) {
+        val args = bundleOf(ARG_USER_ROLE to role.name)
+        val options = navOptions {
+            popUpTo(R.id.loginFragment) { inclusive = true }
+        }
+        findNavController().navigate(R.id.dashboardFragment, args, options)
     }
 
     override fun onDestroyView() {

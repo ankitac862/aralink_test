@@ -40,7 +40,11 @@ data class OtpVerification(
     val otp: String
 )
 
-enum class UserRole { LANDLORD, TENANT }
+enum class UserRole {
+    TENANT,
+    PROPERTY_MANAGER,
+    LANDLORD
+}
 
 data class StoredCredentials(
     val email: String,

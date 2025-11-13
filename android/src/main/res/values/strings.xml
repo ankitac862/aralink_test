@@ -15,6 +15,7 @@
     <string name="profile_placeholder">Profile information unavailable</string>
     <string name="rent_due_placeholder">$0.00 Due</string>
     <string name="dashboard_submit_maintenance">Submit Maintenance</string>
+    <string name="pay_now_placeholder">Pay Now</string>
     <string name="dashboard_metrics_title">Portfolio Snapshot</string>
     <string name="quick_actions">Quick Actions</string>
     <string name="notifications">Notifications</string>
@@ -22,6 +23,7 @@
     <string name="registration_title">Create Your Account</string>
     <string name="registration_submit">Sign Up</string>
     <string name="registration_role_landlord">Landlord</string>
+    <string name="registration_role_property_manager">Property Manager</string>
     <string name="registration_role_tenant">Tenant</string>
     <string name="registration_name_hint">Full Name</string>
     <string name="registration_email_hint">Email Address</string>
