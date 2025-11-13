@@ -13,6 +13,9 @@ class QuickActionAdapter(
     private val iconResolver: (DashboardIconKey) -> Int,
     private val onActionClicked: (DashboardQuickAction) -> Unit,
 ) :
+import com.aaralink.shared.dashboard.DashboardQuickAction
+
+class QuickActionAdapter(private val onActionClicked: (DashboardQuickAction) -> Unit) :
     ListAdapter<DashboardQuickAction, QuickActionAdapter.ActionViewHolder>(DiffCallback) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ActionViewHolder {

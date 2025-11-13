@@ -24,4 +24,5 @@ fun androidModule(): Module = org.koin.dsl.module {
         com.aaralink.ui.dashboard.dashboardModule,
         onboardingModule,
     )
+    includes(com.aaralink.ui.auth.authModule, com.aaralink.ui.dashboard.dashboardModule)
 }

@@ -4,6 +4,8 @@ import android.graphics.drawable.Drawable
 import android.view.LayoutInflater
 import android.view.View
 import androidx.core.graphics.drawable.DrawableCompat
+import android.view.LayoutInflater
+import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
@@ -17,6 +19,9 @@ class NotificationAdapter(
     private val iconResolver: (DashboardIconKey) -> Int,
     private val toneResolver: (DashboardTone) -> Int,
 ) :
+import com.aaralink.shared.dashboard.DashboardNotification
+
+class NotificationAdapter :
     ListAdapter<DashboardNotification, NotificationAdapter.NotificationViewHolder>(DiffCallback) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): NotificationViewHolder {
@@ -53,6 +58,7 @@ class NotificationAdapter(
             drawable ?: return
             val wrapped = DrawableCompat.wrap(drawable)
             DrawableCompat.setTint(wrapped, color)
+            binding.notificationDate.text = notification.date
         }
     }
 

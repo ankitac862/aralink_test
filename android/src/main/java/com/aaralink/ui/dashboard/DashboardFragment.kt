@@ -7,12 +7,15 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.core.graphics.drawable.DrawableCompat
+import androidx.core.view.children
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.aaralink.R
 import com.aaralink.databinding.FragmentDashboardBinding
 import com.aaralink.databinding.ViewDashboardMetricBinding
@@ -22,6 +25,11 @@ import com.aaralink.shared.dashboard.DashboardUiState
 import com.aaralink.shared.dashboard.DashboardTone
 import com.aaralink.shared.models.UserRole
 import com.aaralink.ui.auth.ARG_USER_ROLE
+import com.aaralink.shared.dashboard.DashboardMetrics
+import com.aaralink.shared.dashboard.DashboardUiState
+import com.aaralink.shared.models.UserRole
+import com.aaralink.ui.auth.ARG_USER_ROLE
+import com.aaralink.ui.common.SpacingItemDecoration
 import com.google.android.material.snackbar.Snackbar
 import java.text.NumberFormat
 import java.util.Locale
@@ -57,6 +65,11 @@ class DashboardFragment : Fragment() {
         iconResolver = ::iconFor,
         toneResolver = ::toneColor,
     )
+    private val quickActionAdapter = QuickActionAdapter { action ->
+        Snackbar.make(binding.root, "${action.label} tapped", Snackbar.LENGTH_SHORT).show()
+    }
+    private val notificationAdapter = NotificationAdapter()
+    private val recentAdapter = NotificationAdapter()
     private val currencyFormatter = NumberFormat.getCurrencyInstance(Locale.US)
 
     override fun onCreateView(
@@ -81,6 +94,13 @@ class DashboardFragment : Fragment() {
     private fun setupToolbar() {
         binding.notificationButton.setOnClickListener {
             Snackbar.make(binding.root, getString(R.string.notifications), Snackbar.LENGTH_SHORT).show()
+        binding.dashboardToolbar.setOnMenuItemClickListener { item ->
+            if (item.itemId == R.id.action_profile) {
+                Snackbar.make(binding.root, getString(R.string.profile_placeholder), Snackbar.LENGTH_SHORT).show()
+                true
+            } else {
+                false
+            }
         }
     }
 
@@ -112,6 +132,16 @@ class DashboardFragment : Fragment() {
         binding.quickActionsRecycler.apply {
             layoutManager = GridLayoutManager(requireContext(), 4)
             adapter = tenantQuickActionAdapter
+    private fun setupRecyclerViews() {
+        val spacing = resources.getDimensionPixelSize(R.dimen.spacing_md)
+        val smallSpacing = resources.getDimensionPixelSize(R.dimen.spacing_sm)
+
+        binding.quickActionsRecycler.apply {
+            layoutManager = LinearLayoutManager(requireContext(), RecyclerView.HORIZONTAL, false)
+            adapter = quickActionAdapter
+            if (itemDecorationCount == 0) {
+                addItemDecoration(SpacingItemDecoration(spacing, RecyclerView.HORIZONTAL, includeEdge = true))
+            }
         }
         binding.notificationsRecycler.apply {
             layoutManager = LinearLayoutManager(requireContext())
@@ -120,10 +150,16 @@ class DashboardFragment : Fragment() {
         binding.managerQuickActionsRecycler.apply {
             layoutManager = GridLayoutManager(requireContext(), 2)
             adapter = managerQuickActionAdapter
+            if (itemDecorationCount == 0) {
+                addItemDecoration(SpacingItemDecoration(smallSpacing))
+            }
         }
         binding.recentRecycler.apply {
             layoutManager = LinearLayoutManager(requireContext())
             adapter = recentAdapter
+            if (itemDecorationCount == 0) {
+                addItemDecoration(SpacingItemDecoration(smallSpacing))
+            }
         }
     }
 
@@ -231,6 +267,50 @@ class DashboardFragment : Fragment() {
     private fun handleManagerAction(label: String) {
         Snackbar.make(binding.root, label, Snackbar.LENGTH_SHORT).show()
         collapseManagerFab()
+        binding.greetingText.text = data.greeting
+        binding.heroSubtitle.isVisible = !data.heroSubtitle.isNullOrBlank()
+        binding.heroSubtitle.text = data.heroSubtitle.orEmpty()
+        binding.propertyAddress.text = data.propertyAddress
+        binding.rentDue.text = data.rentDue
+        binding.maintenanceButton.text = data.maintenanceActionLabel
+        binding.payNowButton.isVisible = data.showPayNow
+        binding.payNowButton.text = data.payNowLabel ?: getString(R.string.pay_now_placeholder)
+        binding.metricsCard.isVisible = data.metrics != null
+        binding.metricsTitle.text = data.metricsTitle
+        quickActionAdapter.submitList(data.quickActions)
+        binding.actionsCard.isVisible = data.quickActions.isNotEmpty()
+        binding.quickActionsTitle.text = data.quickActionsTitle
+        notificationAdapter.submitList(data.notifications)
+        binding.notificationsCard.isVisible = data.notifications.isNotEmpty()
+        binding.notificationsTitle.text = data.notificationsTitle
+        binding.recentCard.isVisible = data.showRecent && data.recentActivities.isNotEmpty()
+        binding.recentTitle.text = data.recentTitle
+        recentAdapter.submitList(data.recentActivities)
+        bindMetrics(data.metrics)
+    }
+
+    private fun bindMetrics(metrics: DashboardMetrics?) {
+        if (metrics == null) {
+            binding.metricsGrid.children.forEach { child ->
+                val metricBinding = ViewDashboardMetricBinding.bind(child)
+                metricBinding.metricTitle.text = ""
+                metricBinding.metricValue.text = ""
+            }
+            return
+        }
+        val values = listOf(
+            "Total Properties" to metrics.totalProperties.toString(),
+            "Active Leases" to metrics.activeLeases.toString(),
+            "Occupancy" to "${metrics.occupancy}%",
+            "Rent Collected" to formatCurrency(metrics.rentCollected),
+            "Rent Pending" to formatCurrency(metrics.rentPending),
+            "Rent Overdue" to formatCurrency(metrics.rentOverdue)
+        )
+        binding.metricsGrid.children.zip(values).forEach { (view, metric) ->
+            val metricBinding = ViewDashboardMetricBinding.bind(view)
+            metricBinding.metricTitle.text = metric.first
+            metricBinding.metricValue.text = metric.second
+        }
     }
 
     private fun showLoading(isLoading: Boolean) {
@@ -305,6 +385,8 @@ class DashboardFragment : Fragment() {
     override fun onDestroyView() {
         super.onDestroyView()
         managerFabExpanded = false
+    override fun onDestroyView() {
+        super.onDestroyView()
         _binding = null
     }
 }

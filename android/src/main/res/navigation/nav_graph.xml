@@ -30,6 +30,7 @@
             app:popUpTo="@id/onboardingFragment"
             app:popUpToInclusive="true" />
     </fragment>
+    app:startDestination="@id/loginFragment">
 
     <fragment
         android:id="@+id/loginFragment"
