@@ -48,19 +48,16 @@ class OtpFragment : Fragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.STARTED) {
                 viewModel.uiState.collectLatest { state ->
-                    when (state) {
-                        AuthUiState.Idle -> showLoading(false)
-                        AuthUiState.Loading -> showLoading(true)
-                        is AuthUiState.Success -> {
-                            showLoading(false)
-                            navigateToDashboard(state.session.profile.role)
-                            viewModel.clearState()
-                        }
-                        is AuthUiState.Error -> {
-                            showLoading(false)
-                            Snackbar.make(binding.root, state.message, Snackbar.LENGTH_LONG).show()
-                            viewModel.clearState()
-                        }
+                    showLoading(state.isLoading)
+
+                    state.session?.let { session ->
+                        navigateToDashboard(session.profile.role)
+                        viewModel.clearState()
+                    }
+
+                    state.errorMessage?.let { message ->
+                        Snackbar.make(binding.root, message, Snackbar.LENGTH_LONG).show()
+                        viewModel.clearState()
                     }
                 }
             }
