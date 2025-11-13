@@ -170,15 +170,11 @@ class DashboardFragment : Fragment() {
             "Rent Pending" to formatCurrency(metrics.rentPending),
             "Rent Overdue" to formatCurrency(metrics.rentOverdue)
         )
-        binding.metricsGrid.children
-            .toList()
-            .forEachIndexed { index, view ->
-                val (title, value) = values[index]
-                val metricBinding = ViewDashboardMetricBinding.bind(view)
-                metricBinding.metricTitle.text = title
-                metricBinding.metricValue.text = value
-            }
-
+        binding.metricsGrid.children.zip(values).forEach { (view, metric) ->
+            val metricBinding = ViewDashboardMetricBinding.bind(view)
+            metricBinding.metricTitle.text = metric.first
+            metricBinding.metricValue.text = metric.second
+        }
     }
 
     private fun showLoading(isLoading: Boolean) {

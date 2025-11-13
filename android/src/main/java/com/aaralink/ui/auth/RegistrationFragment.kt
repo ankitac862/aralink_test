@@ -51,7 +51,8 @@ class RegistrationFragment : Fragment() {
     }
 
     private fun setupToggle() {
-        roleButtonMap.entries.firstOrNull { it.value == viewModel.selectedRole.value }?.key?.let { id ->
+        val currentRole = viewModel.uiState.value.selectedRole
+        roleButtonMap.entries.firstOrNull { it.value == currentRole }?.key?.let { id ->
             if (binding.roleToggle.checkedButtonId != id) {
                 binding.roleToggle.check(id)
             }
@@ -77,29 +78,21 @@ class RegistrationFragment : Fragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.STARTED) {
                 viewModel.uiState.collectLatest { state ->
-                    when (state) {
-                        AuthUiState.Idle -> showLoading(false)
-                        AuthUiState.Loading -> showLoading(true)
-                        is AuthUiState.Success -> {
-                            showLoading(false)
-                            navigateToDashboard(state.session.profile.role)
-                            viewModel.clearState()
-                        }
-                        is AuthUiState.Error -> {
-                            showLoading(false)
-                            Snackbar.make(binding.root, state.message, Snackbar.LENGTH_LONG).show()
-                            viewModel.clearState()
-                        }
-                    }
-                }
-            }
-        }
-        viewLifecycleOwner.lifecycleScope.launch {
-            viewLifecycleOwner.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.STARTED) {
-                viewModel.selectedRole.collectLatest { role ->
-                    val desiredId = roleButtonMap.entries.firstOrNull { it.value == role }?.key
+                    showLoading(state.isLoading)
+
+                    val desiredId = roleButtonMap.entries.firstOrNull { it.value == state.selectedRole }?.key
                     if (desiredId != null && binding.roleToggle.checkedButtonId != desiredId) {
                         binding.roleToggle.check(desiredId)
+                    }
+
+                    state.session?.let { session ->
+                        navigateToDashboard(session.profile.role)
+                        viewModel.clearState()
+                    }
+
+                    state.errorMessage?.let { message ->
+                        Snackbar.make(binding.root, message, Snackbar.LENGTH_LONG).show()
+                        viewModel.clearState()
                     }
                 }
             }

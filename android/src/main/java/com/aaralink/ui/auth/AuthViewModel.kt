@@ -14,22 +14,18 @@ import com.aaralink.shared.models.UserSession
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-
-sealed class AuthUiState {
-    object Idle : AuthUiState()
-    object Loading : AuthUiState()
-    data class Success(val session: UserSession) : AuthUiState()
-    data class Error(val message: String) : AuthUiState()
-}
 
 class AuthViewModel(private val userAuth: UserAuth) : ViewModel() {
 
-    private val _uiState = MutableStateFlow<AuthUiState>(AuthUiState.Idle)
+    private val _uiState = MutableStateFlow(AuthUiState())
     val uiState: StateFlow<AuthUiState> = _uiState.asStateFlow()
 
     private val _storedCredentials = MutableStateFlow<StoredCredentials?>(null)
     val storedCredentials: StateFlow<StoredCredentials?> = _storedCredentials.asStateFlow()
+
+    val roles: List<UserRole> = UserRole.entries.toList()
 
     init {
         viewModelScope.launch {
@@ -39,7 +35,7 @@ class AuthViewModel(private val userAuth: UserAuth) : ViewModel() {
 
     fun login(email: String, password: String) {
         viewModelScope.launch {
-            _uiState.value = AuthUiState.Loading
+            _uiState.update { it.copy(isLoading = true, errorMessage = null, session = null) }
             val result = userAuth.login(LoginCredentials(email, password))
             handleResult(result)
         }
@@ -47,8 +43,9 @@ class AuthViewModel(private val userAuth: UserAuth) : ViewModel() {
 
     fun register(fullName: String, email: String, password: String, phone: String?) {
         viewModelScope.launch {
-            _uiState.value = AuthUiState.Loading
-            val request = RegistrationRequest(fullName, email, password, _selectedRole.value, phone)
+            val selectedRole = _uiState.value.selectedRole
+            _uiState.update { it.copy(isLoading = true, errorMessage = null, session = null) }
+            val request = RegistrationRequest(fullName, email, password, selectedRole, phone)
             val result = userAuth.register(request)
             handleResult(result)
         }
@@ -56,35 +53,48 @@ class AuthViewModel(private val userAuth: UserAuth) : ViewModel() {
 
     fun verifyOtp(email: String, otp: String) {
         viewModelScope.launch {
-            _uiState.value = AuthUiState.Loading
+            _uiState.update { it.copy(isLoading = true, errorMessage = null, session = null) }
             val result = userAuth.verifyOtp(OtpVerification(email, otp))
             handleResult(result)
         }
     }
 
     fun clearState() {
-        _uiState.value = AuthUiState.Idle
+        _uiState.update { it.copy(isLoading = false, errorMessage = null, session = null) }
     }
 
     fun selectRole(role: UserRole) {
-        _selectedRole.value = role
+        _uiState.update { it.copy(selectedRole = role) }
     }
 
     private fun handleResult(result: AuthResult<UserSession>) {
-        _uiState.value = when (result) {
+        when (result) {
             is AuthResult.Success -> {
-                _selectedRole.value = result.data.profile.role
-                AuthUiState.Success(result.data)
+                _uiState.update {
+                    it.copy(
+                        isLoading = false,
+                        session = result.data,
+                        selectedRole = result.data.profile.role,
+                        errorMessage = null,
+                    )
+                }
             }
-            is AuthResult.Failure -> AuthUiState.Error(
-                when (result.error) {
+            is AuthResult.Failure -> {
+                val message = when (result.error) {
                     AuthError.InvalidCredentials -> "Invalid email or password."
                     AuthError.InvalidOtp -> "Invalid OTP code."
                     AuthError.UserAlreadyExists -> "An account with this email already exists."
                     AuthError.Network -> "Network error. Please try again."
                     is AuthError.Unknown -> result.error.message ?: "Unknown error"
                 }
-            )
+                _uiState.update {
+                    it.copy(
+                        isLoading = false,
+                        errorMessage = message,
+                        session = null,
+                    )
+                }
+            }
         }
     }
 }
