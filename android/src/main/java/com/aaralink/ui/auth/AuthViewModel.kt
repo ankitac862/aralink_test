@@ -41,11 +41,16 @@ class AuthViewModel(private val userAuth: UserAuth) : ViewModel() {
         }
     }
 
-    fun register(fullName: String, email: String, password: String, phone: String?) {
+    fun register(fullName: String, email: String, password: String, role: UserRole) {
         viewModelScope.launch {
-            val selectedRole = _uiState.value.selectedRole
             _uiState.update { it.copy(isLoading = true, errorMessage = null, session = null) }
-            val request = RegistrationRequest(fullName, email, password, selectedRole, phone)
+            val request = RegistrationRequest(
+                fullName = fullName,
+                email = email,
+                password = password,
+                role = role,
+                phone = null   // If you add phone later, replace this
+            )
             val result = userAuth.register(request)
             handleResult(result)
         }
@@ -79,6 +84,7 @@ class AuthViewModel(private val userAuth: UserAuth) : ViewModel() {
                     )
                 }
             }
+
             is AuthResult.Failure -> {
                 val message = when (result.error) {
                     AuthError.InvalidCredentials -> "Invalid email or password."
@@ -87,6 +93,7 @@ class AuthViewModel(private val userAuth: UserAuth) : ViewModel() {
                     AuthError.Network -> "Network error. Please try again."
                     is AuthError.Unknown -> result.error.message ?: "Unknown error"
                 }
+
                 _uiState.update {
                     it.copy(
                         isLoading = false,

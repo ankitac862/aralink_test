@@ -26,7 +26,7 @@ class MockAuthRepository : AuthRepository {
                 id = Random.nextInt(1000, 9999).toString(),
                 fullName = request.fullName,
                 email = request.email,
-                phoneNumber = request.phoneNumber,
+                phoneNumber = request.phone,
                 role = request.role
             )
         )

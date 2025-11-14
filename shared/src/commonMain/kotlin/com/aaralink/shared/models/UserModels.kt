@@ -32,7 +32,7 @@ data class RegistrationRequest(
     val email: String,
     val password: String,
     val role: UserRole,
-    val phoneNumber: String?
+    val phone: String?
 )
 
 data class OtpVerification(

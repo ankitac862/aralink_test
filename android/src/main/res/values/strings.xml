@@ -33,4 +33,7 @@
     <string name="error_invalid_credentials">Invalid credentials</string>
     <string name="error_generic">Something went wrong</string>
     <string name="action_retry">Retry</string>
+    <string name="continue_with_google">Continue with Google</string>
+    <string name="continue_with_apple">Continue with Apple</string>
+    <string name="by_continuing_you_agree_to_our_terms_of_service_and_privacy_policy">By continuing, you agree to our Terms of Service and Privacy Policy.</string>
 </resources>
