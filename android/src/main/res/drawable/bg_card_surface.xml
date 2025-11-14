@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Card surface color -->
+    <solid android:color="@color/aaralink_surface" />
+
+    <!-- Rounded corners (very smooth like the mockups) -->
+    <corners android:radius="24dp" />
+
+    <!-- Optional drop shadow for depth -->
+    <padding
+        android:left="12dp"
+        android:top="12dp"
+        android:right="12dp"
+        android:bottom="12dp" />
+
+</shape>
