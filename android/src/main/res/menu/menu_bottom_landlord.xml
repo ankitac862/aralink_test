@@ -1,6 +1,18 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:id="@+id/nav_dashboard" android:title="Dashboard" android:icon="@mipmap/ic_dashboard"/>
-    <item android:id="@+id/nav_properties" android:title="Properties" android:icon="@mipmap/ic_home"/>
-    <item android:id="@+id/nav_tenants" android:title="Tenants" android:icon="@drawable/ic_people"/>
-    <item android:id="@+id/nav_more" android:title="More" android:icon="@drawable/ic_more"/>
+    <item
+        android:id="@+id/nav_dashboard"
+        android:icon="@drawable/ic_home_solid"
+        android:title="@string/bottom_nav_dashboard" />
+    <item
+        android:id="@+id/nav_messages"
+        android:icon="@drawable/ic_nav_messages"
+        android:title="@string/bottom_nav_messages" />
+    <item
+        android:id="@+id/nav_notifications"
+        android:icon="@drawable/ic_nav_notifications"
+        android:title="@string/bottom_nav_notifications" />
+    <item
+        android:id="@+id/nav_settings"
+        android:icon="@drawable/ic_nav_settings"
+        android:title="@string/bottom_nav_settings" />
 </menu>

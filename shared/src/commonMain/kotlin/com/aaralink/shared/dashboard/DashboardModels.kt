@@ -27,6 +27,7 @@ data class DashboardData(
     val heroSubtitle: String?,
     val propertyAddress: String,
     val rentDue: String,
+    val rentDueDetail: String?,
     val maintenanceActionLabel: String,
     val payNowLabel: String?,
     val showPayNow: Boolean,

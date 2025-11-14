@@ -12,29 +12,50 @@ class RentDonutView @JvmOverloads constructor(
     attrs: AttributeSet? = null,
 ) : View(context, attrs) {
 
-    private var progress = 0f // 0–100
-    private var ringPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+    private data class Segment(val sweep: Float, val paint: Paint)
+
+    private val ringWidth = 28f * resources.displayMetrics.density
+    private val backgroundPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
-        strokeWidth = 28f
+        strokeWidth = ringWidth
+        color = Color.parseColor("#E5E7EB")
+    }
+
+    private val paidPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeWidth = ringWidth
         strokeCap = Paint.Cap.ROUND
         color = ContextCompat.getColor(context, R.color.aaralink_blue)
     }
 
-    private var backgroundPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+    private val pendingPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
-        strokeWidth = 28f
-        color = Color.parseColor("#E5E7EB") // Light gray
+        strokeWidth = ringWidth
+        strokeCap = Paint.Cap.ROUND
+        color = ContextCompat.getColor(context, R.color.aaralink_warning)
     }
 
-    private var textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.aaralink_text_primary)
-        textSize = 48f
-        textAlign = Paint.Align.CENTER
-        typeface = Typeface.create(Typeface.DEFAULT_BOLD, Typeface.BOLD)
+    private val overduePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeWidth = ringWidth
+        strokeCap = Paint.Cap.ROUND
+        color = ContextCompat.getColor(context, R.color.aaralink_negative)
     }
 
-    fun setProgress(percent: Float) {
-        progress = percent.coerceIn(0f, 100f)
+    private var segments: List<Segment> = emptyList()
+
+    fun setMetrics(collected: Double, pending: Double, overdue: Double) {
+        val total = (collected + pending + overdue).coerceAtLeast(0.0)
+        if (total == 0.0) {
+            segments = emptyList()
+        } else {
+            val sweepMultiplier = 360f / total.toFloat()
+            segments = listOf(
+                Segment((collected * sweepMultiplier).toFloat(), paidPaint),
+                Segment((pending * sweepMultiplier).toFloat(), pendingPaint),
+                Segment((overdue * sweepMultiplier).toFloat(), overduePaint)
+            ).filter { it.sweep > 0f }
+        }
         invalidate()
     }
 
@@ -52,13 +73,12 @@ class RentDonutView @JvmOverloads constructor(
             cy + radius
         )
 
-        // Background ring
         canvas.drawArc(rect, -90f, 360f, false, backgroundPaint)
 
-        // Progress arc
-        canvas.drawArc(rect, -90f, (progress / 100f) * 360f, false, ringPaint)
-
-        // Percentage text
-        canvas.drawText("${progress.toInt()}%", cx, cy + 18f, textPaint)
+        var startAngle = -90f
+        segments.forEach { segment ->
+            canvas.drawArc(rect, startAngle, segment.sweep, false, segment.paint)
+            startAngle += segment.sweep
+        }
     }
 }

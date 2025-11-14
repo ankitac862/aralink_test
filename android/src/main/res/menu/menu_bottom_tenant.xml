@@ -1,6 +1,18 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:id="@+id/nav_home" android:title="Home" android:icon="@mipmap/ic_home"/>
-    <item android:id="@+id/nav_maintenance" android:title="Maintenance" android:icon="@mipmap/ic_apple"/>
-    <item android:id="@+id/nav_payments" android:title="Payments" android:icon="@mipmap/ic_apple"/>
-    <item android:id="@+id/nav_profile" android:title="Profile" android:icon="@mipmap/ic_apple"/>
+    <item
+        android:id="@+id/nav_dashboard"
+        android:icon="@drawable/ic_home_24"
+        android:title="@string/bottom_nav_dashboard" />
+    <item
+        android:id="@+id/nav_payments"
+        android:icon="@drawable/ic_nav_payments"
+        android:title="@string/bottom_nav_payments" />
+    <item
+        android:id="@+id/nav_maintenance"
+        android:icon="@drawable/ic_nav_maintenance"
+        android:title="@string/bottom_nav_maintenance" />
+    <item
+        android:id="@+id/nav_messages"
+        android:icon="@drawable/ic_nav_messages"
+        android:title="@string/bottom_nav_messages" />
 </menu>
