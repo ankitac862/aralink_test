@@ -4,14 +4,12 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.aaralink.R
 import com.aaralink.databinding.FragmentLoginBinding
-import com.aaralink.shared.models.UserRole
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -48,6 +46,14 @@ class LoginFragment : Fragment() {
             val email = binding.emailInput.text.toString()
             val password = binding.passwordInput.text.toString()
             viewModel.login(email, password)
+        }
+
+        binding.googleButton.setOnClickListener {
+            viewModel.loginWithGoogle()
+        }
+
+        binding.appleButton.setOnClickListener {
+            viewModel.loginWithApple()
         }
 
         binding.forgotPassword.setOnClickListener {

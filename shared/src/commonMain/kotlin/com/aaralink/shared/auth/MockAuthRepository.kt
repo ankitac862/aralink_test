@@ -5,6 +5,7 @@ import com.aaralink.shared.models.RegistrationRequest
 import com.aaralink.shared.models.UserProfile
 import com.aaralink.shared.models.UserRole
 import com.aaralink.shared.models.UserSession
+import com.aaralink.shared.auth.SocialProvider
 import kotlinx.coroutines.delay
 import kotlinx.datetime.Clock
 import kotlin.random.Random
@@ -68,6 +69,34 @@ class MockAuthRepository : AuthRepository {
         } else {
             AuthResult.Failure(AuthError.InvalidOtp)
         }
+    }
+
+    override suspend fun socialLogin(provider: SocialProvider, role: UserRole?): AuthResult<UserSession> {
+        delay(NETWORK_DELAY)
+
+        val email = when (provider) {
+            SocialProvider.GOOGLE -> "google.user@aaralink.test"
+            SocialProvider.APPLE -> "apple.user@aaralink.test"
+        }
+
+        users[email]?.let { return AuthResult.Success(it) }
+
+        val session = createSession(
+            profile = UserProfile(
+                id = Random.nextInt(1000, 9999).toString(),
+                fullName = when (provider) {
+                    SocialProvider.GOOGLE -> "Google User"
+                    SocialProvider.APPLE -> "Apple User"
+                },
+                email = email,
+                phoneNumber = null,
+                role = role ?: UserRole.TENANT
+            )
+        )
+
+        users[email] = session
+        otpCodes[email] = generateOtp()
+        return AuthResult.Success(session)
     }
 
     private fun createSession(profile: UserProfile): UserSession {

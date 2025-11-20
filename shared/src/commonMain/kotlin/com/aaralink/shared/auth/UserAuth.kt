@@ -1,9 +1,11 @@
 package com.aaralink.shared.auth
 
+import com.aaralink.shared.auth.SocialProvider
 import com.aaralink.shared.models.LoginCredentials
 import com.aaralink.shared.models.OtpVerification
 import com.aaralink.shared.models.RegistrationRequest
 import com.aaralink.shared.models.StoredCredentials
+import com.aaralink.shared.models.UserRole
 import com.aaralink.shared.models.UserSession
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -41,6 +43,13 @@ class UserAuth(
         val stored = credentialStore.read()
         val password = stored?.password ?: ""
         handleResult(result, StoredCredentials(verification.email, password, (result as? AuthResult.Success)?.data?.authToken))
+        return result
+    }
+
+    suspend fun socialLogin(provider: SocialProvider, role: UserRole? = null): AuthResult<UserSession> {
+        val result = repository.socialLogin(provider, role)
+        val email = (result as? AuthResult.Success)?.data?.profile?.email ?: "${provider.name.lowercase()}@aaralink.social"
+        handleResult(result, StoredCredentials(email, "", (result as? AuthResult.Success)?.data?.authToken))
         return result
     }
 

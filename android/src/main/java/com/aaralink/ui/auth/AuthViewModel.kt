@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.aaralink.shared.auth.AuthError
 import com.aaralink.shared.auth.AuthResult
+import com.aaralink.shared.auth.SocialProvider
 import com.aaralink.shared.auth.UserAuth
 import com.aaralink.shared.models.LoginCredentials
 import com.aaralink.shared.models.OtpVerification
@@ -64,6 +65,14 @@ class AuthViewModel(private val userAuth: UserAuth) : ViewModel() {
         }
     }
 
+    fun loginWithGoogle() = socialLogin(SocialProvider.GOOGLE, null)
+
+    fun loginWithApple() = socialLogin(SocialProvider.APPLE, null)
+
+    fun registerWithGoogle(role: UserRole) = socialLogin(SocialProvider.GOOGLE, role)
+
+    fun registerWithApple(role: UserRole) = socialLogin(SocialProvider.APPLE, role)
+
     fun clearState() {
         _uiState.update { it.copy(isLoading = false, errorMessage = null, session = null) }
     }
@@ -102,6 +111,14 @@ class AuthViewModel(private val userAuth: UserAuth) : ViewModel() {
                     )
                 }
             }
+        }
+    }
+
+    private fun socialLogin(provider: SocialProvider, role: UserRole?) {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isLoading = true, errorMessage = null, session = null) }
+            val result = userAuth.socialLogin(provider, role)
+            handleResult(result)
         }
     }
 }
